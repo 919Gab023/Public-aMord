@@ -1,0 +1,4892 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta
+  name="viewport"
+  content="width=device-width,initial-scale=1,viewport-fit=cover"
+>
+
+<meta
+  name="theme-color"
+  content="#168cff"
+>
+
+<meta
+  name="mobile-web-app-capable"
+  content="yes"
+>
+
+<meta
+  name="apple-mobile-web-app-capable"
+  content="yes"
+>
+
+<title>ÇaMord! — Public V4</title>
+
+
+<style>
+
+/* =========================================================
+   RESET
+========================================================= */
+
+*{
+  box-sizing:border-box;
+  -webkit-tap-highlight-color:transparent;
+}
+
+:root{
+
+  --blue:#168cff;
+  --blue2:#0879d7;
+
+  --pink:#ff3d91;
+
+  --green:#19b86b;
+
+  --red:#e53935;
+
+  --orange:#ff9800;
+
+  --bg:#f3f6fa;
+
+  --card:#ffffff;
+
+  --text:#152033;
+
+  --muted:#6f798a;
+
+  --line:#e4e9f0;
+
+  --soft:#eef3f8;
+
+  --shadow:
+    0 5px 22px rgba(20,35,55,.08);
+
+}
+
+html,
+body{
+
+  margin:0;
+  padding:0;
+
+  background:var(--bg);
+
+  color:var(--text);
+
+  font-family:
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    Arial,
+    sans-serif;
+
+}
+
+body{
+
+  min-height:100vh;
+
+}
+
+
+button,
+input,
+textarea,
+select{
+
+  font:inherit;
+
+}
+
+button{
+
+  border:0;
+  cursor:pointer;
+
+}
+
+button:active{
+
+  transform:scale(.97);
+
+}
+
+input,
+textarea,
+select{
+
+  outline:none;
+
+}
+
+.hidden{
+
+  display:none!important;
+
+}
+
+.muted{
+
+  color:var(--muted);
+
+}
+
+.small{
+
+  font-size:12px;
+
+}
+
+.grow{
+
+  flex:1;
+
+}
+
+
+/* =========================================================
+   HEADER
+========================================================= */
+
+.app-header{
+
+  height:64px;
+
+  position:sticky;
+
+  top:0;
+
+  z-index:50;
+
+  display:flex;
+
+  align-items:center;
+
+  justify-content:space-between;
+
+  padding:0 12px;
+
+  background:
+    rgba(255,255,255,.96);
+
+  backdrop-filter:blur(15px);
+
+  border-bottom:
+    1px solid var(--line);
+
+}
+
+.logo{
+
+  font-size:22px;
+
+  font-weight:950;
+
+  background:
+    linear-gradient(
+      90deg,
+      var(--pink),
+      var(--blue)
+    );
+
+  -webkit-background-clip:text;
+
+  background-clip:text;
+
+  color:transparent;
+
+}
+
+.header-actions{
+
+  display:flex;
+
+  gap:5px;
+
+}
+
+.icon-btn{
+
+  width:42px;
+
+  height:42px;
+
+  border-radius:50%;
+
+  background:#edf1f6;
+
+  font-size:20px;
+
+  position:relative;
+
+}
+
+.notification-dot{
+
+  position:absolute;
+
+  top:5px;
+
+  right:5px;
+
+  width:9px;
+
+  height:9px;
+
+  background:#ff304f;
+
+  border-radius:50%;
+
+  border:2px solid white;
+
+}
+
+
+/* =========================================================
+   MAIN
+========================================================= */
+
+main{
+
+  max-width:680px;
+
+  margin:auto;
+
+  padding:
+    12px 10px 110px;
+
+}
+
+.card{
+
+  background:var(--card);
+
+  border-radius:20px;
+
+  padding:15px;
+
+  margin:11px 0;
+
+  box-shadow:var(--shadow);
+
+}
+
+
+/* =========================================================
+   HERO
+========================================================= */
+
+.hero{
+
+  text-align:center;
+
+  padding:26px 17px;
+
+}
+
+.hero-icon{
+
+  font-size:58px;
+
+}
+
+
+/* =========================================================
+   BUTTONS
+========================================================= */
+
+.primary{
+
+  width:100%;
+
+  padding:13px 15px;
+
+  background:
+    linear-gradient(
+      135deg,
+      var(--blue),
+      #006ee8
+    );
+
+  color:white;
+
+  border-radius:13px;
+
+  font-weight:900;
+
+}
+
+.secondary{
+
+  width:100%;
+
+  padding:12px 15px;
+
+  background:var(--soft);
+
+  color:var(--text);
+
+  border-radius:13px;
+
+  font-weight:850;
+
+}
+
+
+/* =========================================================
+   POSTS
+========================================================= */
+
+.post{
+
+  overflow:hidden;
+
+}
+
+.post-head{
+
+  display:flex;
+
+  align-items:center;
+
+  gap:10px;
+
+}
+
+.avatar{
+
+  width:44px;
+
+  height:44px;
+
+  border-radius:50%;
+
+  background:
+    linear-gradient(
+      135deg,
+      var(--blue),
+      var(--pink)
+    );
+
+  color:white;
+
+  display:flex;
+
+  align-items:center;
+
+  justify-content:center;
+
+  font-weight:950;
+
+}
+
+.avatar.large{
+
+  width:78px;
+
+  height:78px;
+
+  font-size:25px;
+
+}
+
+.post-image{
+
+  width:100%;
+
+  aspect-ratio:1.25;
+
+  object-fit:cover;
+
+  border-radius:16px;
+
+  margin-top:12px;
+
+  background:#dfe7ef;
+
+}
+
+.post-title{
+
+  margin:
+    12px 0 5px;
+
+  font-size:20px;
+
+}
+
+.post-meta{
+
+  color:var(--muted);
+
+  font-size:13px;
+
+}
+
+.post-description{
+
+  line-height:1.5;
+
+}
+
+
+/* =========================================================
+   ACTIONS
+========================================================= */
+
+.actions{
+
+  display:grid;
+
+  grid-template-columns:
+    repeat(3,1fr);
+
+  gap:7px;
+
+  margin-top:10px;
+
+}
+
+.actions button{
+
+  padding:10px 6px;
+
+  border-radius:11px;
+
+  background:#eef3f8;
+
+  color:var(--text);
+
+  font-weight:800;
+
+}
+
+.actions button.liked{
+
+  background:#ffe7f1;
+
+  color:#e52d78;
+
+}
+
+.actions button.following{
+
+  background:#e4f7ee;
+
+  color:#128453;
+
+}
+
+
+/* =========================================================
+   FOLLOW
+========================================================= */
+
+.follow{
+
+  margin-left:auto;
+
+  padding:9px 12px;
+
+  border-radius:11px;
+
+  background:var(--blue);
+
+  color:white;
+
+  font-weight:900;
+
+}
+
+
+/* =========================================================
+   TABS
+========================================================= */
+
+.switch{
+
+  display:flex;
+
+  gap:8px;
+
+  background:#e9eef4;
+
+  border-radius:13px;
+
+  padding:4px;
+
+  margin-bottom:12px;
+
+}
+
+.switch button{
+
+  flex:1;
+
+  padding:10px;
+
+  border-radius:10px;
+
+  background:transparent;
+
+  font-weight:850;
+
+}
+
+.switch button.active{
+
+  background:white;
+
+  color:var(--blue);
+
+  box-shadow:
+    0 2px 7px rgba(0,0,0,.08);
+
+}
+
+
+/* =========================================================
+   TAGS
+========================================================= */
+
+.tag{
+
+  display:inline-flex;
+
+  align-items:center;
+
+  gap:5px;
+
+  padding:7px 10px;
+
+  border-radius:10px;
+
+  background:#edf3f8;
+
+  font-size:12px;
+
+  font-weight:800;
+
+}
+
+.tech-row{
+
+  display:flex;
+
+  flex-wrap:wrap;
+
+  gap:7px;
+
+  margin-top:10px;
+
+}
+
+
+/* =========================================================
+   RANKING
+========================================================= */
+
+.rank{
+
+  display:flex;
+
+  align-items:center;
+
+  gap:12px;
+
+  padding:12px 0;
+
+  border-bottom:
+    1px solid var(--line);
+
+}
+
+.rank:last-child{
+
+  border-bottom:0;
+
+}
+
+.rank-number{
+
+  width:38px;
+
+  height:38px;
+
+  border-radius:12px;
+
+  background:#f1f4f7;
+
+  display:grid;
+
+  place-items:center;
+
+  font-weight:950;
+
+}
+
+.rank-user{
+
+  flex:1;
+
+}
+
+.rank-value{
+
+  font-weight:900;
+
+}
+
+
+/* =========================================================
+   EMPTY
+========================================================= */
+
+.empty{
+
+  text-align:center;
+
+  padding:35px 15px;
+
+  color:var(--muted);
+
+}
+
+.empty-icon{
+
+  font-size:48px;
+
+  margin-bottom:10px;
+
+}
+
+
+/* =========================================================
+   PROFILE
+========================================================= */
+
+.profile-cover{
+
+  height:110px;
+
+  border-radius:
+    16px 16px 0 0;
+
+  background:
+    linear-gradient(
+      135deg,
+      #168cff,
+      #ff3d91
+    );
+
+}
+
+.profile-main{
+
+  margin-top:-38px;
+
+  text-align:center;
+
+}
+
+.profile-name{
+
+  font-size:23px;
+
+  font-weight:950;
+
+  margin-top:8px;
+
+}
+
+.profile-bio{
+
+  color:var(--muted);
+
+  line-height:1.5;
+
+}
+
+.verified{
+
+  display:inline-grid;
+
+  place-items:center;
+
+  width:20px;
+
+  height:20px;
+
+  border-radius:50%;
+
+  background:var(--blue);
+
+  color:white;
+
+  font-size:12px;
+
+}
+
+.profile-stats{
+
+  display:grid;
+
+  grid-template-columns:
+    repeat(3,1fr);
+
+  gap:7px;
+
+  margin-top:14px;
+
+}
+
+.profile-stat{
+
+  background:#f3f6f9;
+
+  padding:11px 5px;
+
+  border-radius:12px;
+
+}
+
+.profile-stat b{
+
+  display:block;
+
+  font-size:18px;
+
+}
+
+.profile-stat span{
+
+  font-size:11px;
+
+  color:var(--muted);
+
+}
+
+
+/* =========================================================
+   MODALS
+========================================================= */
+
+.modal{
+
+  display:none;
+
+  position:fixed;
+
+  inset:0;
+
+  background:
+    rgba(0,0,0,.55);
+
+  z-index:100;
+
+  align-items:flex-end;
+
+}
+
+.modal.show{
+
+  display:flex;
+
+}
+
+.sheet{
+
+  width:100%;
+
+  max-height:92vh;
+
+  overflow:auto;
+
+  background:white;
+
+  border-radius:
+    24px 24px 0 0;
+
+  padding:18px;
+
+  animation:
+    slideUp .2s ease;
+
+}
+
+@keyframes slideUp{
+
+  from{
+    transform:translateY(100%);
+  }
+
+  to{
+    transform:translateY(0);
+  }
+
+}
+
+.close{
+
+  float:right;
+
+  width:38px;
+
+  height:38px;
+
+  border-radius:50%;
+
+  background:#edf1f6;
+
+  font-size:20px;
+
+}
+
+.form-group{
+
+  margin-bottom:12px;
+
+}
+
+.form-group label{
+
+  display:block;
+
+  font-weight:850;
+
+  margin-bottom:5px;
+
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select{
+
+  width:100%;
+
+  padding:12px;
+
+  border:
+    1px solid var(--line);
+
+  border-radius:11px;
+
+  background:white;
+
+}
+
+.form-group textarea{
+
+  min-height:100px;
+
+  resize:vertical;
+
+}
+
+
+/* =========================================================
+   REPORT
+========================================================= */
+
+.report-option{
+
+  display:block;
+
+  padding:13px;
+
+  margin:7px 0;
+
+  border:
+    1px solid var(--line);
+
+  border-radius:12px;
+
+  cursor:pointer;
+
+}
+
+.report-option input{
+
+  margin-right:8px;
+
+}
+
+
+/* =========================================================
+   SEARCH
+========================================================= */
+
+.search-box{
+
+  display:flex;
+
+  gap:7px;
+
+}
+
+.search-box input{
+
+  flex:1;
+
+  padding:12px;
+
+  border:
+    1px solid var(--line);
+
+  border-radius:11px;
+
+}
+
+.search-box button{
+
+  width:48px;
+
+  border-radius:11px;
+
+  background:var(--blue);
+
+  color:white;
+
+}
+
+
+/* =========================================================
+   COMMENTS
+========================================================= */
+
+.comment-line{
+
+  display:flex;
+
+  gap:9px;
+
+  padding:12px 0;
+
+  border-bottom:
+    1px solid var(--line);
+
+}
+
+.mini-avatar{
+
+  width:34px;
+
+  height:34px;
+
+  flex:none;
+
+  border-radius:50%;
+
+  background:var(--blue);
+
+  color:white;
+
+  display:grid;
+
+  place-items:center;
+
+  font-size:11px;
+
+  font-weight:900;
+
+}
+
+.comment-content{
+
+  flex:1;
+
+}
+
+.comment-content p{
+
+  margin:
+    4px 0;
+
+  line-height:1.4;
+
+}
+
+.comment-tools{
+
+  display:flex;
+
+  align-items:center;
+
+  gap:8px;
+
+}
+
+.comment-tools button{
+
+  background:transparent;
+
+  color:var(--red);
+
+  font-size:11px;
+
+  font-weight:800;
+
+}
+
+
+/* =========================================================
+   BOTTOM NAV
+========================================================= */
+
+.bottom-nav{
+
+  position:fixed;
+
+  left:0;
+
+  right:0;
+
+  bottom:0;
+
+  z-index:60;
+
+  display:grid;
+
+  grid-template-columns:
+    repeat(5,1fr);
+
+  background:
+    rgba(255,255,255,.97);
+
+  backdrop-filter:blur(15px);
+
+  border-top:
+    1px solid var(--line);
+
+  padding:
+    7px 5px
+    env(safe-area-inset-bottom);
+
+}
+
+.bottom-nav button{
+
+  background:transparent;
+
+  color:#7d8795;
+
+  padding:7px 3px;
+
+  font-size:11px;
+
+  font-weight:850;
+
+}
+
+.bottom-nav button.active{
+
+  color:var(--blue);
+
+}
+
+
+/* =========================================================
+   FLOATING BUTTON
+========================================================= */
+
+.fab{
+
+  position:fixed;
+
+  right:18px;
+
+  bottom:76px;
+
+  z-index:65;
+
+  width:58px;
+
+  height:58px;
+
+  border-radius:50%;
+
+  background:
+    linear-gradient(
+      135deg,
+      var(--blue),
+      var(--blue2)
+    );
+
+  color:white;
+
+  font-size:30px;
+
+  box-shadow:
+    0 9px 25px
+    rgba(22,140,255,.35);
+
+}
+
+
+/* =========================================================
+   LIVE BAR
+========================================================= */
+
+.live-bar{
+
+  display:flex;
+
+  align-items:center;
+
+  gap:7px;
+
+  background:#152033;
+
+  color:white;
+
+  padding:8px 12px;
+
+  border-radius:11px;
+
+  margin-bottom:10px;
+
+  font-size:12px;
+
+  font-weight:800;
+
+}
+
+.live-dot{
+
+  width:8px;
+
+  height:8px;
+
+  border-radius:50%;
+
+  background:#20d77c;
+
+  box-shadow:
+    0 0 0 4px
+    rgba(32,215,124,.15);
+
+}
+
+
+/* =========================================================
+   TOAST
+========================================================= */
+
+.toast{
+
+  position:fixed;
+
+  left:50%;
+
+  bottom:85px;
+
+  transform:
+    translate(-50%,20px);
+
+  opacity:0;
+
+  pointer-events:none;
+
+  z-index:200;
+
+  background:#152033;
+
+  color:white;
+
+  padding:12px 16px;
+
+  border-radius:12px;
+
+  font-weight:800;
+
+  transition:.25s;
+
+  max-width:90%;
+
+  text-align:center;
+
+}
+
+.toast.show{
+
+  opacity:1;
+
+  transform:
+    translate(-50%,0);
+
+}
+
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media(max-width:430px){
+
+  .actions button{
+
+    font-size:12px;
+
+  }
+
+  .logo{
+
+    font-size:20px;
+
+  }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<header class="app-header">
+
+  <div class="logo">
+    🎣 ÇaMord!
+  </div>
+
+  <div class="header-actions">
+
+    <button
+      class="icon-btn"
+      onclick="notifications()"
+    >
+
+      🔔
+
+      <span
+        class="notification-dot"
+        id="notifDot"
+      ></span>
+
+    </button>
+
+    <button
+      class="icon-btn"
+      onclick="showProfile('Moi')"
+    >
+
+      👤
+
+    </button>
+
+  </div>
+
+</header>
+
+
+<main id="app">
+
+
+  <section class="card hero">
+
+    <div class="hero-icon">
+      🎣
+    </div>
+
+    <h2>
+      Chargement de ÇaMord!
+    </h2>
+
+    <p class="muted">
+      Connexion à la communauté...
+    </p>
+
+  </section>
+
+
+</main>
+
+
+<button
+  class="fab"
+  onclick="openModal('publishModal')"
+>
+  +
+</button>
+
+
+<nav class="bottom-nav">
+
+  <button
+    id="nav-home"
+    class="active"
+    onclick="goPage('home')"
+  >
+    🏠
+    <br>
+    Accueil
+  </button>
+
+  <button
+    id="nav-following"
+    onclick="goPage('following')"
+  >
+    👥
+    <br>
+    Suivi
+  </button>
+
+  <button
+    id="nav-ranking"
+    onclick="goPage('ranking')"
+  >
+    🏆
+    <br>
+    Classement
+  </button>
+
+  <button
+    id="nav-fish"
+    onclick="goPage('fish')"
+  >
+    🐟
+    <br>
+    Poissons
+  </button>
+
+  <button
+    onclick="openModal('searchModal')"
+  >
+    🔎
+    <br>
+    Recherche
+  </button>
+
+</nav>
+
+
+<!-- =========================================================
+     PUBLISH MODAL
+========================================================= -->
+
+<div
+  class="modal"
+  id="publishModal"
+>
+
+  <div class="sheet">
+
+    <button
+      class="close"
+      onclick="closeModal('publishModal')"
+    >
+      ✕
+    </button>
+
+    <h2>
+      🎣 Publier une prise
+    </h2>
+
+    <div class="form-group">
+
+      <label>
+        🐟 Espèce
+      </label>
+
+      <input
+        id="speciesInput"
+        placeholder="Ex : Bar"
+      >
+
+    </div>
+
+    <div class="form-group">
+
+      <label>
+        📏 Taille
+      </label>
+
+      <input
+        id="sizeInput"
+        type="number"
+        placeholder="cm"
+      >
+
+    </div>
+
+    <div class="form-group">
+
+      <label>
+        ⚖️ Poids
+      </label>
+
+      <input
+        id="weightInput"
+        type="number"
+        placeholder="g"
+      >
+
+    </div>
+
+    <div class="form-group">
+
+      <label>
+        📍 Zone générale
+      </label>
+
+      <input
+        id="locationInput"
+        placeholder="Ex : Côte Atlantique"
+      >
+
+    </div>
+
+    <div class="form-group">
+
+      <label>
+        🎯 Technique
+      </label>
+
+      <select id="techniqueInput">
+
+        <option value="">
+          Choisir
+        </option>
+
+        <option>
+          Leurre
+        </option>
+
+        <option>
+          Surfcasting
+        </option>
+
+        <option>
+          Appât naturel
+        </option>
+
+        <option>
+          Jig
+        </option>
+
+        <option>
+          Coup
+        </option>
+
+      </select>
+
+    </div>
+
+    <div class="form-group">
+
+      <label>
+        🪱 Appât / leurre
+      </label>
+
+      <input
+        id="baitInput"
+        placeholder="Facultatif"
+      >
+
+    </div>
+
+    <div class="form-group">
+
+      <label>
+        💬 Description
+      </label>
+
+      <textarea
+        id="descriptionInput"
+        placeholder="Raconte ta prise..."
+      ></textarea>
+
+    </div>
+
+    <img
+      id="photoPreview"
+      class="post-image hidden"
+      alt="Aperçu"
+    >
+
+    <button
+      class="primary"
+      onclick="publishCatch()"
+    >
+      🎣 Publier la prise
+    </button>
+
+    <p
+      class="muted small"
+      style="text-align:center"
+    >
+      La prise restera signalable par la communauté.
+    </p>
+
+  </div>
+
+</div>
+
+
+<!-- =========================================================
+     COMMENTS MODAL
+========================================================= -->
+
+<div
+  class="modal"
+  id="commentModal"
+>
+
+  <div class="sheet">
+
+    <button
+      class="close"
+      onclick="closeModal('commentModal')"
+    >
+      ✕
+    </button>
+
+    <h2>
+      💬 Commentaires
+    </h2>
+
+    <div id="commentList"></div>
+
+    <div class="form-group">
+
+      <textarea
+        id="commentInput"
+        placeholder="Écris un commentaire..."
+      ></textarea>
+
+    </div>
+
+    <button
+      class="primary"
+      onclick="addComment()"
+    >
+      Publier le commentaire
+    </button>
+
+  </div>
+
+</div>
+
+
+<!-- =========================================================
+     REPORT MODAL
+========================================================= -->
+
+<div
+  class="modal"
+  id="reportModal"
+>
+
+  <div class="sheet">
+
+    <button
+      class="close"
+      onclick="closeModal('reportModal')"
+    >
+      ✕
+    </button>
+
+    <h2>
+      🚩 Signaler
+    </h2>
+
+    <p class="muted">
+      Pourquoi souhaites-tu signaler ce contenu ?
+    </p>
+
+    <div id="reportOptions">
+
+      <label class="report-option">
+
+        <input
+          type="radio"
+          name="reportReason"
+          value="Contenu inapproprié"
+        >
+
+        🚫 Contenu inapproprié
+
+      </label>
+
+      <label class="report-option">
+
+        <input
+          type="radio"
+          name="reportReason"
+          value="Fausse prise"
+        >
+
+        🎣 Fausse prise / contenu trompeur
+
+      </label>
+
+      <label class="report-option">
+
+        <input
+          type="radio"
+          name="reportReason"
+          value="Harcèlement"
+        >
+
+        😡 Harcèlement / insultes
+
+      </label>
+
+      <label class="report-option">
+
+        <input
+          type="radio"
+          name="reportReason"
+          value="Spam"
+        >
+
+        📢 Spam
+
+      </label>
+
+      <label class="report-option">
+
+        <input
+          type="radio"
+          name="reportReason"
+          value="Autre"
+        >
+
+        ❓ Autre
+
+      </label>
+
+    </div>
+
+    <button
+      class="primary"
+      onclick="sendReport()"
+    >
+      🚩 Envoyer le signalement
+    </button>
+
+  </div>
+
+</div>
+
+
+<!-- =========================================================
+     SEARCH MODAL
+========================================================= -->
+
+<div
+  class="modal"
+  id="searchModal"
+>
+
+  <div class="sheet">
+
+    <button
+      class="close"
+      onclick="closeModal('searchModal')"
+    >
+      ✕
+    </button>
+
+    <h2>
+      🔎 Rechercher
+    </h2>
+
+    <div class="search-box">
+
+      <input
+        id="searchInput"
+        placeholder="Pêcheur, poisson, lieu..."
+        oninput="performSearch()"
+      >
+
+      <button
+        onclick="performSearch()"
+      >
+        🔎
+      </button>
+
+    </div>
+
+    <div id="searchResults"></div>
+
+  </div>
+
+</div>
+
+
+<div
+  class="toast"
+  id="toast"
+></div>
+
+
+<script>
+
+/* =========================================================
+   ÇAMORD PUBLIC V4
+========================================================= */
+
+const STORAGE_KEY =
+  "camord_public_v4";
+
+
+let currentPage =
+  "home";
+
+let currentCommentPost =
+  null;
+
+let currentReport =
+  null;
+
+let currentProfile =
+  null;
+
+
+let state = {
+
+  likes:{},
+
+  follows:{},
+
+  comments:{},
+
+  reports:[],
+
+  notifications:[],
+
+  catches:[]
+
+};
+
+
+/* =========================================================
+   DATA UTILISATEURS
+========================================================= */
+
+const users = {
+
+  LucasFishing:{
+
+    name:"LucasFishing",
+
+    bio:
+      "Passionné de pêche en mer 🎣 | Bars, dorades et sessions au lever du soleil.",
+
+    location:
+      "Charente-Maritime",
+
+    since:
+      "Mars 2025",
+
+    catches:127,
+
+    followers:842,
+
+    following:196,
+
+    biggest:
+      "61 cm",
+
+    heaviest:
+      "2,4 kg",
+
+    technique:
+      "Leurre",
+
+    favorite:
+      "Bar",
+
+    verified:true,
+
+    badges:[
+      "🎣",
+      "🔥",
+      "🏆",
+      "🌊"
+    ]
+
+  },
+
+
+  EmmaPeche:{
+
+    name:"EmmaPêche",
+
+    bio:
+      "Toujours à la recherche de la prochaine belle prise 🌊",
+
+    location:
+      "Côte Atlantique",
+
+    since:
+      "Juin 2025",
+
+    catches:104,
+
+    followers:631,
+
+    following:154,
+
+    biggest:
+      "58 cm",
+
+    heaviest:
+      "2,1 kg",
+
+    technique:
+      "Surfcasting",
+
+    favorite:
+      "Daurade royale",
+
+    verified:true,
+
+    badges:[
+      "🌊",
+      "🐟",
+      "⭐"
+    ]
+
+  },
+
+
+  TomAuBord:{
+
+    name:"TomAuBord",
+
+    bio:
+      "Petites sessions, grandes histoires. 🎣",
+
+    location:
+      "Vendée",
+
+    since:
+      "Janvier 2026",
+
+    catches:58,
+
+    followers:217,
+
+    following:93,
+
+    biggest:
+      "44 cm",
+
+    heaviest:
+      "1,3 kg",
+
+    technique:
+      "Appât naturel",
+
+    favorite:
+      "Mulet",
+
+    verified:false,
+
+    badges:[
+      "🎣",
+      "🌱"
+    ]
+
+  },
+
+
+  Moi:{
+
+    name:"Moi",
+
+    bio:
+      "Bienvenue sur mon profil ÇaMord! 🎣",
+
+    location:
+      "France",
+
+    since:
+      "Aujourd'hui",
+
+    catches:0,
+
+    followers:0,
+
+    following:0,
+
+    biggest:"—",
+
+    heaviest:"—",
+
+    technique:"—",
+
+    favorite:"—",
+
+    verified:false,
+
+    badges:[
+      "🎣"
+    ]
+
+  }
+
+};
+
+
+/* =========================================================
+   DONNÉES DE DÉMO
+========================================================= */
+
+const demoPosts = [
+
+  {
+
+    id:1,
+
+    user:
+      "LucasFishing",
+
+    species:
+      "Bar",
+
+    size:61,
+
+    weight:2400,
+
+    location:
+      "Charente-Maritime",
+
+    description:
+      "Grosse session du soir 🔥",
+
+    image:
+      "https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=1000&q=85"
+
+  },
+
+  {
+
+    id:2,
+
+    user:
+      "EmmaPêche",
+
+    species:
+      "Daurade royale",
+
+    size:48,
+
+    weight:1700,
+
+    location:
+      "Côte Atlantique",
+
+    description:
+      "Enfin une belle royale !",
+
+    image:
+      "https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=1000&q=85"
+
+  },
+
+  {
+
+    id:3,
+
+    user:
+      "TomAuBord",
+
+    species:
+      "Maquereau",
+
+    size:39,
+
+    weight:620,
+
+    location:
+      "Vendée",
+
+    description:
+      "Ça mordait non-stop !",
+
+    image:
+      "https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=1000&q=85"
+
+  }
+
+];
+
+
+/* =========================================================
+   UTILITAIRES
+========================================================= */
+
+function escapeHTML(value){
+
+  return String(value ?? "")
+
+    .replace(
+      /[&<>"']/g,
+      char => ({
+
+        "&":"&amp;",
+        "<":"&lt;",
+        ">":"&gt;",
+        '"':"&quot;",
+        "'":"&#039;"
+
+      }[char])
+
+    );
+
+}
+
+
+function initials(name){
+
+  return String(name || "P")
+
+    .split(" ")
+
+    .map(x=>x[0])
+
+    .join("")
+
+    .slice(0,2)
+
+    .toUpperCase();
+
+}
+
+
+function getUser(name){
+
+  return users[name] || {
+
+    name:name || "Pêcheur",
+
+    bio:"",
+
+    location:"",
+
+    since:"",
+
+    catches:0,
+
+    followers:0,
+
+    following:0,
+
+    biggest:"—",
+
+    heaviest:"—",
+
+    technique:"—",
+
+    favorite:"—",
+
+    verified:false,
+
+    badges:["🎣"]
+
+  };
+
+}
+
+
+function toast(message){
+
+  const element =
+    document.getElementById("toast");
+
+  if(!element)return;
+
+  element.textContent =
+    message;
+
+  element.classList.add("show");
+
+  clearTimeout(
+    window.__toastTimer
+  );
+
+  window.__toastTimer =
+    setTimeout(
+      ()=>{
+        element.classList.remove("show");
+      },
+      2400
+    );
+
+}
+
+
+/* =========================================================
+   MODALS
+========================================================= */
+
+function openModal(id){
+
+  document
+    .getElementById(id)
+    ?.classList.add("show");
+
+}
+
+
+function closeModal(id){
+
+  document
+    .getElementById(id)
+    ?.classList.remove("show");
+
+}
+
+
+document
+  .querySelectorAll(".modal")
+  .forEach(modal=>{
+
+    modal.addEventListener(
+      "click",
+      event=>{
+
+        if(event.target===modal){
+
+          modal.classList.remove("show");
+
+        }
+
+      }
+    );
+
+  });
+
+
+/* =========================================================
+   NAVIGATION
+========================================================= */
+
+function updateActive(page){
+
+  document
+    .querySelectorAll(".bottom-nav button")
+    .forEach(
+      button =>
+        button.classList.remove("active")
+    );
+
+  const element =
+    document.getElementById(
+      "nav-"+page
+    );
+
+  if(element){
+
+    element.classList.add("active");
+
+  }
+
+}
+
+
+function goPage(page){
+
+  currentPage =
+    page;
+
+  updateActive(page);
+
+  renderCurrentPage();
+
+}
+
+
+function renderCurrentPage(){
+
+  if(currentPage==="home"){
+
+    renderHome();
+
+    return;
+
+  }
+
+  if(currentPage==="following"){
+
+    renderFollowing();
+
+    return;
+
+  }
+
+  if(currentPage==="ranking"){
+
+    renderRanking();
+
+    return;
+
+  }
+
+  if(currentPage==="fish"){
+
+    renderFish();
+
+    return;
+
+  }
+
+}
+
+
+/* =========================================================
+   RENDU DES POSTS
+========================================================= */
+
+function renderPost(p){
+
+  const user =
+    getUser(p.user);
+
+  const liked =
+    !!state.likes[p.id];
+
+  const following =
+    !!state.follows[p.user];
+
+  return `
+
+  <article class="card post">
+
+    <div class="post-head">
+
+      <div class="avatar">
+
+        ${initials(user.name)}
+
+      </div>
+
+      <div class="grow">
+
+        <b>
+          ${escapeHTML(user.name)}
+        </b>
+
+        <div class="muted small">
+
+          📍
+          ${escapeHTML(p.location)}
+
+        </div>
+
+      </div>
+
+
+      <button
+        class="follow ${
+          following
+          ?"following"
+          :""
+        }"
+        onclick="
+          toggleFollow(
+            '${escapeHTML(p.user)}',
+            this
+          )
+        "
+      >
+
+        ${
+          following
+          ?"✓ Suivi"
+          :"Suivre"
+        }
+
+      </button>
+
+    </div>
+
+
+    <img
+      class="post-image"
+      src="${escapeHTML(p.image)}"
+      alt="Prise de pêche"
+    >
+
+
+    <h2 class="post-title">
+
+      🐟
+      ${escapeHTML(p.species)}
+      ·
+      ${escapeHTML(p.size)}
+      cm
+
+    </h2>
+
+
+    <div class="post-meta">
+
+      ⚖️
+      ${escapeHTML(p.weight)}
+      g
+
+      •
+
+      📍
+      ${escapeHTML(p.location)}
+
+    </div>
+
+
+    <p class="post-description">
+
+      ${escapeHTML(p.description)}
+
+    </p>
+
+
+    <div class="actions">
+
+      <button
+        class="${liked?"liked":""}"
+        onclick="
+          toggleLike(
+            ${p.id},
+            this
+          )
+        "
+      >
+
+        ${
+          liked
+          ?"❤️ Aimé"
+          :"♡ J’aime"
+        }
+
+      </button>
+
+
+      <button
+        onclick="
+          openComments(${p.id})
+        "
+      >
+
+        💬 Commenter
+
+      </button>
+
+
+      <button
+        onclick="
+          openReport(
+            'prise',
+            ${p.id}
+          )
+        "
+      >
+
+        🚩 Signaler
+
+      </button>
+
+    </div>
+
+
+    <button
+      class="secondary"
+      style="
+        margin-top:9px
+      "
+      onclick="
+        showProfile(
+          '${escapeHTML(p.user)}'
+        )
+      "
+    >
+
+      👤 Voir le profil complet
+
+    </button>
+
+  </article>
+
+  `;
+
+}
+
+
+function renderPosts(posts){
+
+  return posts
+    .map(renderPost)
+    .join("");
+
+}
+
+
+/* =========================================================
+   HOME
+========================================================= */
+
+function renderHome(){
+
+  const remote =
+    Array.isArray(state.catches)
+    ?state.catches
+    :[];
+
+  const posts =
+    remote.length
+    ?remote
+    :demoPosts;
+
+  document.getElementById("app")
+    .innerHTML = `
+
+      <div class="live-bar">
+
+        <span class="live-dot"></span>
+
+        ÇaMord! est actif
+
+        <span class="grow"></span>
+
+        ${new Date().toLocaleTimeString(
+          "fr-FR"
+        )}
+
+      </div>
+
+
+      <div class="switch">
+
+        <button
+          class="active"
+        >
+          Pour toi
+        </button>
+
+        <button
+          onclick="explain()"
+        >
+          Accueil
+        </button>
+
+      </div>
+
+
+      ${renderPosts(posts)}
+
+    `;
+
+}
+
+
+/* =========================================================
+   PAGE EXPLICATION
+========================================================= */
+
+function explain(){
+
+  document.getElementById("app")
+    .innerHTML = `
+
+      <div class="switch">
+
+        <button
+          onclick="renderHome()"
+        >
+          Pour toi
+        </button>
+
+        <button
+          class="active"
+        >
+          Accueil
+        </button>
+
+      </div>
+
+
+      <section class="card hero">
+
+        <div class="hero-icon">
+          🎣
+        </div>
+
+        <h2>
+          Bienvenue sur ÇaMord!
+        </h2>
+
+        <p>
+          ÇaMord! est un réseau social
+          public où les pêcheurs partagent
+          leurs prises avec la communauté.
+        </p>
+
+
+        <h3>
+          🏠 Pour toi
+        </h3>
+
+        <p class="muted">
+          Découvre les prises,
+          like, commente, signale
+          et ouvre les profils.
+        </p>
+
+
+        <h3>
+          👥 Suivi
+        </h3>
+
+        <p class="muted">
+          Retrouve les dernières prises
+          des pêcheurs que tu suis.
+        </p>
+
+
+        <h3>
+          🏆 Classement
+        </h3>
+
+        <p class="muted">
+          Classements des performances
+          enregistrées.
+        </p>
+
+
+        <h3>
+          🚩 Signalements
+        </h3>
+
+        <p class="muted">
+          Une prise ou un commentaire
+          peut être signalé à la modération.
+        </p>
+
+
+        <button
+          class="primary"
+          onclick="renderHome()"
+        >
+          Explorer ÇaMord!
+        </button>
+
+      </section>
+
+    `;
+
+}
+
+
+/* =========================================================
+   SUIVI
+========================================================= */
+
+function renderFollowing(){
+
+  const followed =
+    Object.keys(state.follows)
+      .filter(
+        username =>
+          state.follows[username]
+      );
+
+  const posts =
+    demoPosts.filter(
+      post =>
+        followed.includes(post.user)
+    );
+
+
+  document.getElementById("app")
+    .innerHTML = `
+
+      <section class="card">
+
+        <h2>
+          👥 Suivi
+        </h2>
+
+        <p class="muted">
+          Retrouve ici les dernières prises
+          des pêcheurs que tu suis.
+        </p>
+
+        ${
+          followed.length
+
+          ?
+
+          `
+          <div class="tech-row">
+
+            ${followed.map(
+              username => `
+
+                <span class="tag">
+
+                  👤
+                  ${escapeHTML(username)}
+
+                </span>
+
+              `
+            ).join("")}
+
+          </div>
+          `
+
+          :
+
+          `
+          <div class="empty">
+
+            <div class="empty-icon">
+              👥
+            </div>
+
+            <b>
+              Tu ne suis encore personne
+            </b>
+
+            <p>
+              Ouvre un profil depuis
+              une prise et appuie sur Suivre.
+            </p>
+
+          </div>
+          `
+
+        }
+
+      </section>
+
+
+      ${
+        posts.length
+        ?renderPosts(posts)
+        :""
+      }
+
+    `;
+
+}
+
+
+/* =========================================================
+   FIN DU MORCEAU 1
+========================================================= */<script>
+
+/* =========================================================
+   SUITE — CLASSEMENT
+========================================================= */
+
+function renderRanking(){
+
+  const posts =
+    Array.isArray(state.catches) &&
+    state.catches.length
+    ? state.catches
+    : demoPosts;
+
+  const bySize =
+    [...posts]
+      .sort(
+        (a,b)=>
+          Number(b.size||0) -
+          Number(a.size||0)
+      )
+      .slice(0,10);
+
+  const byWeight =
+    [...posts]
+      .sort(
+        (a,b)=>
+          Number(b.weight||0) -
+          Number(a.weight||0)
+      )
+      .slice(0,10);
+
+  document.getElementById("app")
+    .innerHTML = `
+
+    <section class="card">
+
+      <h2>
+        🏆 Classement ÇaMord!
+      </h2>
+
+      <p class="muted">
+        Les meilleures performances enregistrées
+        par la communauté.
+      </p>
+
+    </section>
+
+
+    <section class="card">
+
+      <h3>
+        📏 Plus gros poissons
+      </h3>
+
+      ${
+        bySize.length
+        ?
+        bySize.map(
+          (p,i)=>
+            rankRow(
+              i+1,
+              p.user,
+              `${p.size || 0} cm`,
+              "📏"
+            )
+        ).join("")
+        :
+        `
+        <div class="empty">
+          Aucune prise.
+        </div>
+        `
+      }
+
+    </section>
+
+
+    <section class="card">
+
+      <h3>
+        ⚖️ Plus lourds
+      </h3>
+
+      ${
+        byWeight.length
+        ?
+        byWeight.map(
+          (p,i)=>
+            rankRow(
+              i+1,
+              p.user,
+              `${p.weight || 0} g`,
+              "⚖️"
+            )
+        ).join("")
+        :
+        `
+        <div class="empty">
+          Aucune prise.
+        </div>
+        `
+      }
+
+    </section>
+
+  `;
+
+  updateActive("ranking");
+
+}
+
+
+function rankRow(
+  number,
+  user,
+  value,
+  icon
+){
+
+  return `
+
+    <div class="rank">
+
+      <div class="rank-number">
+        ${number}
+      </div>
+
+      <div class="avatar">
+        ${initials(user)}
+      </div>
+
+      <div class="rank-user">
+
+        <b>
+          ${escapeHTML(user)}
+        </b>
+
+        <div class="muted small">
+          ${icon}
+        </div>
+
+      </div>
+
+      <div class="rank-value">
+        ${escapeHTML(value)}
+      </div>
+
+    </div>
+
+  `;
+
+}
+
+
+/* =========================================================
+   POISSONS
+========================================================= */
+
+const fishData = [
+
+  ["Bar","🐟","Le bar européen est un grand classique de la pêche en mer."],
+  ["Daurade royale","🐠","Un sparidé recherché pour sa puissance et ses combats."],
+  ["Maquereau","🐟","Poisson rapide vivant souvent en bancs."],
+  ["Mulet","🐟","Espèce côtière très présente dans de nombreuses zones."],
+  ["Sole","🐟","Poisson plat vivant principalement sur les fonds sableux."],
+  ["Lieu jaune","🐟","Prédateur marin apprécié aux leurres."],
+  ["Vieille","🐟","Poisson côtier vivant près des roches."],
+  ["Orphie","🐟","Poisson long et rapide reconnaissable à son bec."],
+  ["Congre","🐍","Grand poisson marin vivant dans les zones rocheuses."],
+  ["Merlan","🐟","Petit gadidé fréquent sur les côtes."],
+  ["Turbot","🐟","Poisson plat pouvant atteindre une belle taille."],
+  ["Raie","🐟","Poisson cartilagineux présent sur différents fonds."],
+  ["Rouget","🐟","Poisson côtier apprécié pour sa pêche et sa chair."],
+  ["Bonite","🐟","Prédateur puissant et rapide."],
+  ["Thon","🐟","Grand prédateur marin extrêmement puissant."],
+  ["Sardine","🐟","Petit poisson vivant en bancs."],
+  ["Anchois","🐟","Petit poisson pélagique."],
+  ["Rascasse","🐟","Poisson épineux vivant près des fonds rocheux."],
+  ["Grondin","🐟","Poisson de fond reconnaissable à ses nageoires."],
+  ["Julienne","🐟","Grand poisson de fond."],
+  ["Espadon","🐟","Grand prédateur marin au rostre caractéristique."],
+  ["Requin","🦈","Plusieurs espèces fréquentent les eaux françaises."],
+  ["Lotte","🐟","Poisson de fond à l'apparence particulière."],
+  ["Hareng","🐟","Poisson vivant en grands bancs."],
+  ["Sprat","🐟","Petit poisson pélagique proche de la sardine."]
+
+];
+
+
+function renderFish(){
+
+  document.getElementById("app")
+    .innerHTML = `
+
+    <section class="card">
+
+      <h2>
+        🐟 Encyclopédie des poissons
+      </h2>
+
+      <p class="muted">
+        Découvre les espèces présentes
+        dans ÇaMord!
+      </p>
+
+    </section>
+
+
+    <section class="card">
+
+      ${
+        fishData.map(
+          fish => `
+
+          <div
+            class="rank"
+            onclick="
+              showFish(
+                '${escapeHTML(fish[0])}'
+              )
+            "
+            style="cursor:pointer"
+          >
+
+            <div
+              class="avatar"
+              style="
+                background:#eef3f8;
+                color:#152033;
+                font-size:24px
+              "
+            >
+              ${fish[1]}
+            </div>
+
+            <div class="rank-user">
+
+              <b>
+                ${escapeHTML(fish[0])}
+              </b>
+
+              <div class="muted small">
+                Voir la fiche
+              </div>
+
+            </div>
+
+            <div>
+              ➜
+            </div>
+
+          </div>
+
+          `
+        ).join("")
+      }
+
+    </section>
+
+  `;
+
+  updateActive("fish");
+
+}
+
+
+function showFish(name){
+
+  const fish =
+    fishData.find(
+      f=>f[0]===name
+    );
+
+  if(!fish)return;
+
+  document.getElementById("app")
+    .innerHTML = `
+
+    <section class="card hero">
+
+      <div
+        style="
+          font-size:80px
+        "
+      >
+        ${fish[1]}
+      </div>
+
+      <h2>
+        ${escapeHTML(fish[0])}
+      </h2>
+
+      <p class="muted">
+        ${escapeHTML(fish[2])}
+      </p>
+
+      <div class="tech-row">
+
+        <span class="tag">
+          🎣 Pêche
+        </span>
+
+        <span class="tag">
+          🌊 Mer
+        </span>
+
+        <span class="tag">
+          📖 Encyclopédie
+        </span>
+
+      </div>
+
+      <button
+        class="primary"
+        onclick="renderFish()"
+        style="margin-top:15px"
+      >
+        ← Retour aux poissons
+      </button>
+
+    </section>
+
+  `;
+
+}
+
+
+/* =========================================================
+   PROFIL
+========================================================= */
+
+function showProfile(name){
+
+  const user =
+    getUser(name);
+
+  currentProfile =
+    name;
+
+  const posts =
+    (
+      Array.isArray(state.catches)
+      ?state.catches
+      :demoPosts
+    )
+    .filter(
+      p=>p.user===name
+    );
+
+  document.getElementById("app")
+    .innerHTML = `
+
+    <section class="card">
+
+      <div class="profile-cover"></div>
+
+      <div class="profile-main">
+
+        <div
+          class="avatar large"
+          style="
+            margin:auto;
+            border:5px solid white
+          "
+        >
+          ${initials(user.name)}
+        </div>
+
+        <div class="profile-name">
+
+          ${escapeHTML(user.name)}
+
+          ${
+            user.verified
+            ?
+            `
+            <span class="verified">
+              ✓
+            </span>
+            `
+            :
+            ""
+          }
+
+        </div>
+
+        <p class="profile-bio">
+          ${escapeHTML(user.bio)}
+        </p>
+
+        <div class="muted small">
+
+          📍 ${escapeHTML(user.location)}
+
+          •
+
+          Depuis
+          ${escapeHTML(user.since)}
+
+        </div>
+
+
+        <div class="profile-stats">
+
+          <div class="profile-stat">
+            <b>${user.catches}</b>
+            <span>Prises</span>
+          </div>
+
+          <div class="profile-stat">
+            <b>${user.followers}</b>
+            <span>Abonnés</span>
+          </div>
+
+          <div class="profile-stat">
+            <b>${user.following}</b>
+            <span>Abonnements</span>
+          </div>
+
+        </div>
+
+
+        <div
+          class="tech-row"
+          style="
+            justify-content:center;
+            margin-top:13px
+          "
+        >
+
+          ${
+            user.badges
+              .map(
+                b=>
+                  `<span class="tag">${b}</span>`
+              )
+              .join("")
+          }
+
+        </div>
+
+
+        ${
+          name!=="Moi"
+          ?
+          `
+          <button
+            class="primary"
+            style="margin-top:13px"
+            onclick="
+              toggleFollow(
+                '${escapeHTML(name)}',
+                this
+              )
+            "
+          >
+            ${
+              state.follows[name]
+              ?"✓ Suivi"
+              :"👥 Suivre"
+            }
+          </button>
+          `
+          :
+          ""
+        }
+
+      </div>
+
+    </section>
+
+
+    <section class="card">
+
+      <h3>
+        📊 Statistiques
+      </h3>
+
+      <div class="tech-row">
+
+        <span class="tag">
+          📏 Record :
+          ${escapeHTML(user.biggest)}
+        </span>
+
+        <span class="tag">
+          ⚖️ Plus lourd :
+          ${escapeHTML(user.heaviest)}
+        </span>
+
+        <span class="tag">
+          🎣 Technique :
+          ${escapeHTML(user.technique)}
+        </span>
+
+        <span class="tag">
+          🐟 Préféré :
+          ${escapeHTML(user.favorite)}
+        </span>
+
+      </div>
+
+    </section>
+
+
+    <section class="card">
+
+      <h3>
+        🎣 Ses prises
+      </h3>
+
+      ${
+        posts.length
+        ?
+        renderPosts(posts)
+        :
+        `
+        <div class="empty">
+
+          <div class="empty-icon">
+            🎣
+          </div>
+
+          <b>
+            Aucune prise affichée
+          </b>
+
+        </div>
+        `
+      }
+
+    </section>
+
+  `;
+
+}
+
+
+/* =========================================================
+   NOTIFICATIONS
+========================================================= */
+
+function notifications(){
+
+  document.getElementById("app")
+    .innerHTML = `
+
+    <section class="card">
+
+      <div
+        style="
+          display:flex;
+          align-items:center
+        "
+      >
+
+        <div class="grow">
+
+          <h2>
+            🔔 Notifications
+          </h2>
+
+          <div class="muted">
+            Ton activité récente
+          </div>
+
+        </div>
+
+        <button
+          class="secondary"
+          onclick="
+            markNotificationsRead()
+          "
+        >
+          Tout lire
+        </button>
+
+      </div>
+
+
+      <div class="comment-line">
+
+        <div class="mini-avatar">
+          ❤️
+        </div>
+
+        <div class="comment-content">
+
+          <b>
+            Activité ÇaMord!
+          </b>
+
+          <p>
+            Les nouvelles prises
+            de la communauté apparaissent
+            automatiquement ici.
+          </p>
+
+          <span class="small muted">
+            Maintenant
+          </span>
+
+        </div>
+
+      </div>
+
+
+      <div class="comment-line">
+
+        <div class="mini-avatar">
+          💬
+        </div>
+
+        <div class="comment-content">
+
+          <b>
+            Commentaires
+          </b>
+
+          <p>
+            Tu peux répondre aux pêcheurs
+            depuis chaque publication.
+          </p>
+
+        </div>
+
+      </div>
+
+
+      ${
+        state.reports.length
+        ?
+        `
+        <div class="comment-line">
+
+          <div class="mini-avatar">
+            🚩
+          </div>
+
+          <div class="comment-content">
+
+            <b>
+              Signalements
+            </b>
+
+            <p>
+              ${state.reports.length}
+              signalement(s) enregistré(s).
+            </p>
+
+          </div>
+
+        </div>
+        `
+        :
+        ""
+      }
+
+    </section>
+
+  `;
+
+  document
+    .querySelectorAll(
+      ".bottom-nav button"
+    )
+    .forEach(
+      b=>b.classList.remove("active")
+    );
+
+  const dot =
+    document.getElementById("notifDot");
+
+  if(dot)
+    dot.style.display="none";
+
+}
+
+
+function markNotificationsRead(){
+
+  const dot =
+    document.getElementById("notifDot");
+
+  if(dot)
+    dot.style.display="none";
+
+  toast(
+    "✓ Notifications lues"
+  );
+
+}
+
+
+/* =========================================================
+   RECHERCHE
+========================================================= */
+
+function openSearch(){
+
+  document
+    .getElementById("searchInput")
+    .value="";
+
+  document
+    .getElementById("searchResults")
+    .innerHTML = `
+
+      <div class="empty">
+
+        <div class="empty-icon">
+          🔎
+        </div>
+
+        <b>
+          Recherche ÇaMord!
+        </b>
+
+        <p class="muted">
+          Cherche un pêcheur,
+          une espèce ou un lieu.
+        </p>
+
+      </div>
+
+  `;
+
+  openModal(
+    "searchModal"
+  );
+
+}
+
+
+function performSearch(){
+
+  const input =
+    document.getElementById(
+      "searchInput"
+    );
+
+  const results =
+    document.getElementById(
+      "searchResults"
+    );
+
+  const q =
+    input.value
+      .trim()
+      .toLowerCase();
+
+  if(!q){
+
+    results.innerHTML="";
+
+    return;
+
+  }
+
+
+  const userResults =
+    Object.values(users)
+      .filter(
+        u=>
+          u.name
+            .toLowerCase()
+            .includes(q)
+          ||
+          u.location
+            .toLowerCase()
+            .includes(q)
+          ||
+          u.favorite
+            .toLowerCase()
+            .includes(q)
+      );
+
+
+  const posts =
+    (
+      Array.isArray(state.catches)
+      ?state.catches
+      :demoPosts
+    )
+    .filter(
+      p=>
+        String(p.species)
+          .toLowerCase()
+          .includes(q)
+        ||
+        String(p.location)
+          .toLowerCase()
+          .includes(q)
+        ||
+        String(p.user)
+          .toLowerCase()
+          .includes(q)
+    );
+
+
+  results.innerHTML = `
+
+    ${
+      userResults.length
+      ?
+      `
+      <h3>
+        👤 Pêcheurs
+      </h3>
+
+      ${
+        userResults
+          .map(
+            u=>`
+
+            <div
+              class="rank"
+              onclick="
+                closeModal('searchModal');
+                showProfile(
+                  '${escapeHTML(u.name)}'
+                )
+              "
+              style="cursor:pointer"
+            >
+
+              <div class="avatar">
+                ${initials(u.name)}
+              </div>
+
+              <div class="rank-user">
+
+                <b>
+                  ${escapeHTML(u.name)}
+                </b>
+
+                <div class="muted small">
+                  📍
+                  ${escapeHTML(u.location)}
+                </div>
+
+              </div>
+
+              ➜
+
+            </div>
+
+          `
+          )
+          .join("")
+      }
+
+      `
+      :
+      ""
+    }
+
+
+    ${
+      posts.length
+      ?
+      `
+      <h3>
+        🎣 Prises
+      </h3>
+
+      ${renderPosts(posts)}
+
+      `
+      :
+      ""
+    }
+
+
+    ${
+      !userResults.length &&
+      !posts.length
+      ?
+      `
+      <div class="empty">
+
+        <div class="empty-icon">
+          😕
+        </div>
+
+        <b>
+          Aucun résultat
+        </b>
+
+        <p>
+          Essaie un autre mot.
+        </p>
+
+      </div>
+      `
+      :
+      ""
+    }
+
+  `;
+
+}
+
+
+/* =========================================================
+   PHOTO
+========================================================= */
+
+const photoInput =
+  document.getElementById(
+    "photoInput"
+  );
+
+if(photoInput){
+
+  photoInput.addEventListener(
+    "change",
+    function(){
+
+      const file =
+        this.files?.[0];
+
+      if(!file)return;
+
+      const reader =
+        new FileReader();
+
+      reader.onload =
+        event=>{
+
+          const preview =
+            document.getElementById(
+              "photoPreview"
+            );
+
+          preview.src =
+            event.target.result;
+
+          preview.style.display =
+            "block";
+
+        };
+
+      reader.readAsDataURL(file);
+
+    }
+  );
+
+}
+
+
+/* =========================================================
+   ÉTAT LOCAL
+========================================================= */
+
+function loadState(){
+
+  try{
+
+    const saved =
+      localStorage.getItem(
+        STORAGE_KEY
+      );
+
+    if(saved){
+
+      state =
+        {
+          ...state,
+          ...JSON.parse(saved)
+        };
+
+    }
+
+  }
+  catch(error){
+
+    console.warn(
+      "Impossible de charger l'état local",
+      error
+    );
+
+  }
+
+}
+
+
+function saveState(){
+
+  try{
+
+    localStorage.setItem(
+      STORAGE_KEY,
+      JSON.stringify(state)
+    );
+
+  }
+  catch(error){
+
+    console.warn(
+      "Impossible de sauvegarder",
+      error
+    );
+
+  }
+
+}
+
+
+/* =========================================================
+   HORLOGE
+========================================================= */
+
+function updateLiveTime(){
+
+  const bar =
+    document.querySelector(
+      ".live-bar"
+    );
+
+  if(!bar)return;
+
+  bar.innerHTML = `
+
+    <span class="live-dot"></span>
+
+    ÇaMord! est actif
+
+    <span class="grow"></span>
+
+    ${new Date().toLocaleTimeString(
+      "fr-FR"
+    )}
+
+  `;
+
+}
+
+setInterval(
+  updateLiveTime,
+  1000
+);
+
+
+/* =========================================================
+   SUPABASE
+========================================================= */
+
+const CAMORD_SUPABASE_URL =
+  "https://ccgptcdxfsiovpttokct.supabase.co";
+
+const CAMORD_SUPABASE_KEY =
+  "sb_publishable_M7wJ9tJTg5LPqRvPCocE4Q_DsulcYOQ";
+
+
+let camordSession =
+  null;
+
+let camordRemoteCatches =
+  [];
+
+
+/* =========================================================
+   INITIALISATION SUPABASE
+========================================================= */
+
+async function camordRefreshSession(){
+
+  const {
+    data,
+    error
+  } =
+    await camordSupabase
+      .auth
+      .getSession();
+
+  if(error){
+
+    console.warn(
+      "Supabase session:",
+      error
+    );
+
+  }
+
+  camordSession =
+    data?.session || null;
+
+  return camordSession;
+
+}
+
+
+function camordRequireLogin(){
+
+  if(camordSession)
+    return true;
+
+  const email =
+    prompt(
+      "Email ÇaMord :"
+    );
+
+  if(!email)
+    return false;
+
+  const password =
+    prompt(
+      "Mot de passe :"
+    );
+
+  if(!password)
+    return false;
+
+
+  camordSupabase
+    .auth
+    .signInWithPassword({
+
+      email,
+      password
+
+    })
+    .then(
+      async ({
+        data,
+        error
+      })=>{
+
+        if(error){
+
+          toast(
+            "Connexion impossible : "
+            +
+            error.message
+          );
+
+          return;
+
+        }
+
+        camordSession =
+          data.session;
+
+        toast(
+          "✅ Connecté à ÇaMord!"
+        );
+
+        await camordLoadRemote();
+
+      }
+    );
+
+  return false;
+
+}
+
+
+/* =========================================================
+   CHARGEMENT DES PRISES
+========================================================= */
+
+async function camordLoadRemote(){
+
+  const {
+    data,
+    error
+  } =
+    await camordSupabase
+
+      .from("catches")
+
+      .select(
+        "*,profiles(username,avatar_url,verified)"
+      )
+
+      .eq(
+        "published",
+        true
+      )
+
+      .order(
+        "created_at",
+        {
+          ascending:false
+        }
+      );
+
+
+  if(error){
+
+    console.warn(
+      "Supabase catches:",
+      error
+    );
+
+    return;
+
+  }
+
+
+  camordRemoteCatches =
+    (data || [])
+      .map(
+        x=>({
+
+          id:x.id,
+
+          user:
+            x.profiles?.username
+            ||
+            "Pêcheur",
+
+          species:
+            x.species,
+
+          size:
+            x.length_cm
+            ||
+            0,
+
+          weight:
+            x.weight_g
+            ||
+            0,
+
+          location:
+            x.location
+            ||
+            "Lieu non précisé",
+
+          date:
+            x.created_at
+            ?
+            new Date(
+              x.created_at
+            ).toLocaleString(
+              "fr-FR"
+            )
+            :
+            "",
+
+          technique:"",
+
+          bait:"",
+
+          description:
+            x.comment
+            ||
+            "",
+
+          image:
+            x.photo_url
+            ||
+            "https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=1000&q=85",
+
+          userId:
+            x.user_id
+
+        })
+      );
+
+
+  state.catches =
+    camordRemoteCatches;
+
+  saveState();
+
+  if(
+    typeof renderCurrentPage ===
+    "function"
+  ){
+
+    renderCurrentPage();
+
+  }
+
+}
+
+
+/* =========================================================
+   CHARGEMENT GLOBAL
+========================================================= */
+
+async function loadStateAndSupabase(){
+
+  loadState();
+
+  await camordRefreshSession();
+
+  await camordLoadRemote();
+
+}
+
+
+function camordSupabaseSave(){
+
+  try{
+
+    localStorage.setItem(
+      STORAGE_KEY,
+      JSON.stringify(state)
+    );
+
+  }
+  catch(e){}
+
+}
+
+
+/* =========================================================
+   LIKES SUPABASE
+========================================================= */
+
+async function toggleLike(
+  id,
+  button
+){
+
+  if(!camordSession){
+
+    camordRequireLogin();
+
+    return;
+
+  }
+
+
+  const {
+    data:existing,
+    error:readError
+  } =
+    await camordSupabase
+
+      .from("likes")
+
+      .select("user_id")
+
+      .eq(
+        "user_id",
+        camordSession.user.id
+      )
+
+      .eq(
+        "catch_id",
+        id
+      )
+
+      .maybeSingle();
+
+
+  if(readError){
+
+    toast(
+      "Erreur du like"
+    );
+
+    return;
+
+  }
+
+
+  if(existing){
+
+    const {
+      error
+    } =
+      await camordSupabase
+
+        .from("likes")
+
+        .delete()
+
+        .eq(
+          "user_id",
+          camordSession.user.id
+        )
+
+        .eq(
+          "catch_id",
+          id
+        );
+
+
+    if(error){
+
+      toast(
+        "Impossible de retirer le like"
+      );
+
+      return;
+
+    }
+
+
+    button
+      .classList
+      .remove("liked");
+
+    button.textContent =
+      "♡ J’aime";
+
+  }
+
+  else{
+
+    const {
+      error
+    } =
+      await camordSupabase
+
+        .from("likes")
+
+        .insert({
+
+          user_id:
+            camordSession.user.id,
+
+          catch_id:
+            id
+
+        });
+
+
+    if(error){
+
+      toast(
+        "Like impossible : "
+        +
+        error.message
+      );
+
+      return;
+
+    }
+
+
+    button
+      .classList
+      .add("liked");
+
+    button.textContent =
+      "❤️ Aimé";
+
+    toast(
+      "❤️ Prise aimée !"
+    );
+
+  }
+
+}
+
+
+/* =========================================================
+   ABONNEMENTS SUPABASE
+========================================================= */
+
+async function toggleFollow(
+  user,
+  button
+){
+
+  if(!camordSession){
+
+    camordRequireLogin();
+
+    return;
+
+  }
+
+
+  const {
+    data:profile,
+    error:profileError
+  } =
+    await camordSupabase
+
+      .from("profiles")
+
+      .select("id")
+
+      .eq(
+        "username",
+        user
+      )
+
+      .maybeSingle();
+
+
+  if(
+    profileError ||
+    !profile
+  ){
+
+    toast(
+      "Profil introuvable"
+    );
+
+    return;
+
+  }
+
+
+  const {
+    data:existing
+  } =
+    await camordSupabase
+
+      .from("follows")
+
+      .select("follower_id")
+
+      .eq(
+        "follower_id",
+        camordSession.user.id
+      )
+
+      .eq(
+        "following_id",
+        profile.id
+      )
+
+      .maybeSingle();
+
+
+  if(existing){
+
+    await camordSupabase
+
+      .from("follows")
+
+      .delete()
+
+      .eq(
+        "follower_id",
+        camordSession.user.id
+      )
+
+      .eq(
+        "following_id",
+        profile.id
+      );
+
+
+    button
+      .classList
+      .remove("following");
+
+    button.textContent =
+      "Suivre";
+
+    state.follows[user]=false;
+
+    toast(
+      "Tu ne suis plus "
+      +
+      user
+    );
+
+  }
+
+  else{
+
+    const {
+      error
+    } =
+      await camordSupabase
+
+        .from("follows")
+
+        .insert({
+
+          follower_id:
+            camordSession.user.id,
+
+          following_id:
+            profile.id
+
+        });
+
+
+    if(error){
+
+      toast(
+        "Abonnement impossible : "
+        +
+        error.message
+      );
+
+      return;
+
+    }
+
+
+    button
+      .classList
+      .add("following");
+
+    button.textContent =
+      "✓ Suivi";
+
+    state.follows[user]=true;
+
+    toast(
+      "👥 Tu suis maintenant "
+      +
+      user
+    );
+
+  }
+
+
+  saveState();
+
+}
+
+
+/* =========================================================
+   COMMENTAIRES SUPABASE
+========================================================= */
+
+async function camordLoadComments(
+  postId
+){
+
+  const {
+    data,
+    error
+  } =
+    await camordSupabase
+
+      .from("comments")
+
+      .select(
+        "*,profiles(username)"
+      )
+
+      .eq(
+        "catch_id",
+        postId
+      )
+
+      .order(
+        "created_at",
+        {
+          ascending:true
+        }
+      );
+
+
+  if(error){
+
+    toast(
+      "Commentaires indisponibles"
+    );
+
+    return;
+
+  }
+
+
+  state.comments[postId] =
+    (data || [])
+      .map(
+        c=>({
+
+          id:c.id,
+
+          user:
+            c.profiles?.username
+            ||
+            "Pêcheur",
+
+          text:
+            c.content,
+
+          time:
+            new Date(
+              c.created_at
+            ).toLocaleString(
+              "fr-FR"
+            )
+
+        })
+      );
+
+
+  const list =
+    document.getElementById(
+      "commentList"
+    );
+
+
+  if(!list)return;
+
+
+  list.innerHTML =
+    state.comments[postId].length
+
+    ?
+
+    state.comments[postId]
+      .map(
+        c=>
+          renderComment(
+            c,
+            postId
+          )
+      )
+      .join("")
+
+    :
+
+    `
+      <div class="empty">
+
+        <div class="empty-icon">
+          💬
+        </div>
+
+        <b>
+          Aucun commentaire
+        </b>
+
+        <p class="muted">
+          Sois le premier à commenter
+          cette prise.
+        </p>
+
+      </div>
+    `;
+
+}
+
+
+async function openComments(
+  postId
+){
+
+  currentCommentPost =
+    postId;
+
+  const list =
+    document.getElementById(
+      "commentList"
+    );
+
+  if(list){
+
+    list.innerHTML =
+      `
+      <div class="empty">
+        Chargement…
+      </div>
+      `;
+
+  }
+
+  openModal(
+    "commentModal"
+  );
+
+  await camordLoadComments(
+    postId
+  );
+
+}
+
+
+async function addComment(){
+
+  const input =
+    document.getElementById(
+      "commentInput"
+    );
+
+  const text =
+    input?.value
+      .trim();
+
+
+  if(!text){
+
+    toast(
+      "Écris quelque chose avant de publier."
+    );
+
+    return;
+
+  }
+
+
+  if(!camordSession){
+
+    camordRequireLogin();
+
+    return;
+
+  }
+
+
+  const {
+    error
+  } =
+    await camordSupabase
+
+      .from("comments")
+
+      .insert({
+
+        user_id:
+          camordSession.user.id,
+
+        catch_id:
+          currentCommentPost,
+
+        content:
+          text
+
+      });
+
+
+  if(error){
+
+    toast(
+      "Commentaire impossible : "
+      +
+      error.message
+    );
+
+    return;
+
+  }
+
+
+  input.value="";
+
+  toast(
+    "💬 Commentaire publié !"
+  );
+
+  await camordLoadComments(
+    currentCommentPost
+  );
+
+}
+
+
+/* =========================================================
+   SIGNALEMENTS SUPABASE
+========================================================= */
+
+async function sendReport(){
+
+  const selected =
+    document.querySelector(
+      'input[name="reportReason"]:checked'
+    );
+
+
+  if(!selected){
+
+    toast(
+      "Choisis un motif de signalement."
+    );
+
+    return;
+
+  }
+
+
+  if(!camordSession){
+
+    camordRequireLogin();
+
+    return;
+
+  }
+
+
+  const {
+    error
+  } =
+    await camordSupabase
+
+      .from("reports")
+
+      .insert({
+
+        reporter_id:
+          camordSession.user.id,
+
+        target_type:
+          currentReport.type,
+
+        target_id:
+          String(
+            currentReport.id
+          ),
+
+        reason:
+          selected.value,
+
+        status:
+          "open"
+
+      });
+
+
+  if(error){
+
+    toast(
+      "Signalement impossible : "
+      +
+      error.message
+    );
+
+    return;
+
+  }
+
+
+  closeModal(
+    "reportModal"
+  );
+
+  toast(
+    "🚩 Signalement envoyé à la modération."
+  );
+
+}
+
+
+/* =========================================================
+   PUBLICATION SUPABASE
+========================================================= */
+
+async function publishCatch(){
+
+  const species =
+    document
+      .getElementById(
+        "speciesInput"
+      )
+      ?.value
+      .trim();
+
+
+  if(!species){
+
+    toast(
+      "🐟 Indique au moins l’espèce."
+    );
+
+    return;
+
+  }
+
+
+  if(!camordSession){
+
+    camordRequireLogin();
+
+    return;
+
+  }
+
+
+  const size =
+    Number(
+      document
+        .getElementById(
+          "sizeInput"
+        )
+        ?.value
+    )
+    ||
+    null;
+
+
+  const weight =
+    Number(
+      document
+        .getElementById(
+          "weightInput"
+        )
+        ?.value
+    )
+    ||
+    null;
+
+
+  const location =
+    document
+      .getElementById(
+        "locationInput"
+      )
+      ?.value
+      .trim()
+    ||
+    "Lieu non précisé";
+
+
+  const technique =
+    document
+      .getElementById(
+        "techniqueInput"
+      )
+      ?.value
+    ||
+    "";
+
+
+  const bait =
+    document
+      .getElementById(
+        "baitInput"
+      )
+      ?.value
+      .trim()
+    ||
+    "";
+
+
+  const description =
+    document
+      .getElementById(
+        "descriptionInput"
+      )
+      ?.value
+      .trim()
+    ||
+    "Nouvelle prise publiée sur ÇaMord! 🎣";
+
+
+  const preview =
+    document.getElementById(
+      "photoPreview"
+    );
+
+
+  const image =
+    preview?.src &&
+    preview.src.startsWith(
+      "http"
+    )
+    ?
+    preview.src
+    :
+    "";
+
+
+  const comment =
+    [
+      description,
+
+      technique
+      ?
+      "Technique : "
+      +
+      technique
+      :
+      "",
+
+      bait
+      ?
+      "Appât : "
+      +
+      bait
+      :
+      ""
+
+    ]
+    .filter(Boolean)
+    .join("\n");
+
+
+  const {
+    data,
+    error
+  } =
+    await camordSupabase
+
+      .from("catches")
+
+      .insert({
+
+        user_id:
+          camordSession.user.id,
+
+        species,
+
+        length_cm:
+          size,
+
+        weight_g:
+          weight,
+
+        location,
+
+        comment,
+
+        photo_url:
+          image,
+
+        published:true
+
+      })
+
+      .select()
+
+      .single();
+
+
+  if(error){
+
+    toast(
+      "Publication impossible : "
+      +
+      error.message
+    );
+
+    return;
+
+  }
+
+
+  closeModal(
+    "publishModal"
+  );
+
+
+  if(
+    typeof resetPublishForm ===
+    "function"
+  ){
+
+    resetPublishForm();
+
+  }
+
+
+  toast(
+    "🎣 Ta prise est publiée !"
+  );
+
+
+  await camordLoadRemote();
+
+}
+
+
+/* =========================================================
+   AUTH STATE
+========================================================= */
+
+camordSupabase
+  .auth
+  .onAuthStateChange(
+    (
+      event,
+      session
+    )=>{
+
+      camordSession =
+        session;
+
+    }
+  );
+
+
+/* =========================================================
+   DÉMARRAGE
+========================================================= */
+
+loadStateAndSupabase();
+
+
+/* =========================================================
+   RAFRAÎCHISSEMENT AUTOMATIQUE
+========================================================= */
+
+setInterval(
+  async ()=>{
+
+    if(
+      camordSession
+    ){
+
+      await camordLoadRemote();
+
+    }
+
+  },
+  15000
+);
+
+</script>
+
+
+</body>
+
+</html>
